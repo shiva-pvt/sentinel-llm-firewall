@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentinel-llm-firewall"
+version = "1.0.0"
+description = "Zero-dependency LLM security gateway with prompt-injection scoring, Luhn-verified PII redaction, and token-bucket budget control."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Gnanashiva K P (@shiva-pvt)" }]
+
+[tool.setuptools.packages.find]
+where = ["src"]
