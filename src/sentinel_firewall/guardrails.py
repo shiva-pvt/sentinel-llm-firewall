@@ -93,3 +93,12 @@ class FirewallGateway:
             "redactions": redactions,
             "sanitizedPrompt": "" if decision == "BLOCK" else sanitized,
         }
+
+    def evaluate_batch(
+        self, tenant_id: str, prompts: list[str], *, estimated_tokens: int = 100
+    ) -> list[dict[str, object]]:
+        """Evaluates a sequence of prompts for a tenant against the shared token budget."""
+        return [
+            self.evaluate(tenant_id, prompt, estimated_tokens=estimated_tokens)
+            for prompt in prompts
+        ]
