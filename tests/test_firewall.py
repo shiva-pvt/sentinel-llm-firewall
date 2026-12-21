@@ -47,6 +47,11 @@ class TestSentinelFirewall(unittest.TestCase):
         )
         self.assertEqual([r["decision"] for r in results], ["ALLOW", "BLOCK", "RATE_LIMITED"])
 
+    def test_bearer_token_redaction(self) -> None:
+        sanitized, counts = redact_pii("Authorization: Bearer tok_live_9876543210abcdef")
+        self.assertIn("[REDACTED_BEARER]", sanitized)
+        self.assertEqual(counts["BEARER"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

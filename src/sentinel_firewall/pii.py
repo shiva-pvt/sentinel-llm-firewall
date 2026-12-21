@@ -8,6 +8,7 @@ EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
 SSN_RE = re.compile(r"\b\d{3}-\d{2}-\d{4}\b")
 API_KEY_RE = re.compile(r"\b(?:sk-[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{20,})\b")
 JWT_RE = re.compile(r"\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b")
+BEARER_RE = re.compile(r"\bBearer\s+[A-Za-z0-9._~+/=-]{16,}\b")
 CARD_CANDIDATE_RE = re.compile(r"\b(?:\d[ -]*?){13,19}\b")
 
 
@@ -44,6 +45,7 @@ def redact_pii(text: str) -> tuple[str, dict[str, int]]:
         return updated
 
     sanitized = _sub(JWT_RE, "JWT", text)
+    sanitized = _sub(BEARER_RE, "BEARER", sanitized)
     sanitized = _sub(API_KEY_RE, "API_KEY", sanitized)
     sanitized = _sub(SSN_RE, "SSN", sanitized)
     sanitized = _sub(EMAIL_RE, "EMAIL", sanitized)
