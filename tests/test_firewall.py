@@ -52,6 +52,12 @@ class TestSentinelFirewall(unittest.TestCase):
         self.assertIn("[REDACTED_BEARER]", sanitized)
         self.assertEqual(counts["BEARER"], 1)
 
+    def test_get_tenant_budget(self) -> None:
+        gw = FirewallGateway(bucket_capacity=500, refill_per_sec=0, clock=lambda: 10.0)
+        self.assertEqual(gw.get_tenant_budget("new-tenant"), 500.0)
+        gw.evaluate("new-tenant", "hi", estimated_tokens=150)
+        self.assertEqual(gw.get_tenant_budget("new-tenant"), 350.0)
+
 
 if __name__ == "__main__":
     unittest.main()

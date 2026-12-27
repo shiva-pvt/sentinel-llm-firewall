@@ -102,3 +102,11 @@ class FirewallGateway:
             self.evaluate(tenant_id, prompt, estimated_tokens=estimated_tokens)
             for prompt in prompts
         ]
+
+    def get_tenant_budget(self, tenant_id: str) -> float:
+        """Returns remaining token budget for a tenant (full capacity if unseen)."""
+        bucket = self._buckets.get(tenant_id)
+        if bucket is None:
+            return self.bucket_capacity
+        bucket.consume(0.0, now=self.clock())
+        return round(bucket.tokens, 3)
